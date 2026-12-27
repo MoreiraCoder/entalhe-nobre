@@ -12,12 +12,16 @@ const Vitrine3D = lazy(() => import("./Vitrine3D.jsx"));
 
 class LimiteErro3D extends Component {
   state = { falhou: false };
-  static getDerivedStateFromError() { return { falhou: true }; }
+  static getDerivedStateFromError() {
+    return { falhou: true };
+  }
   render() {
     if (this.state.falhou) {
       return (
         <div className="rounded-[2rem] bg-linho/10 px-6 py-16 text-center text-linho">
-          <p className="font-titulo text-2xl">O configurador 3D não carregou neste aparelho.</p>
+          <p className="font-titulo text-2xl">
+            O configurador 3D não carregou neste aparelho.
+          </p>
           <p className="mx-auto mt-3 max-w-md text-sm text-linho/75">
             A encomenda continua disponível: a combinação desejada pode ser
             descrita direto na conversa, com medidas e madeira escolhidas.
@@ -34,36 +38,14 @@ class LimiteErro3D extends Component {
   }
 }
 
-/* ============================================================
-   index.html — colar dentro do <head>:
-   <title>Entalhe Nobre — Móveis modernos e arredondados sob medida</title>
-   <meta name="description" content="Ateliê de móveis sob medida e entalhados à mão em Parnaíba, Piauí. Mesas, cadeiras e estantes em madeira maciça." />
-   <meta property="og:title" content="Entalhe Nobre — Móveis sob medida" />
-   <meta property="og:description" content="Peças em madeira maciça, do desenho à entrega." />
-   <meta property="og:type" content="website" />
-   <meta property="og:image" content="/og-entalhe-nobre.jpg" />
-   <link rel="icon" type="image/png" href="/favicon.png" />
-   Valores "a partir de" abaixo: referências ilustrativas de
-   conceito — ajustar para a tabela real antes de publicar
-   para cliente de verdade.
-   ============================================================ */
-
-/* ============================================================
-   CONFIGURAÇÃO
-   whatsapp: DDI + DDD + número, só dígitos.
-   unsplashKey: OPCIONAL. Sem chave, o site usa as fotos fixas
-   de reserva (FALLBACKS abaixo) e funciona igual. Com a chave
-   no .env.local (VITE_UNSPLASH_KEY=...), as fotos passam a vir
-   da API do Unsplash. Reinicie o `npm run dev` após criar o
-   .env.local, senão o Vite não lê a variável.
-   ============================================================ */
 const CONFIG = {
-  whatsapp: "5586998810050",
-  email: "",
-  instagram: "",
+  whatsapp: "1199999999",
+  email: "wogami2989@konceptuel.com",
+  instagram: "site conceito",
   cidade: "Parnaíba, Piauí",
-  bairro: "",
-  atendimento: "Parnaíba e região metropolitana; entregas para outras localidades avaliadas conforme distância e dimensões da peça.",
+  bairro: "site conceito",
+  atendimento:
+    "Parnaíba e região metropolitana; entregas para outras localidades avaliadas conforme distância e dimensões da peça.",
   horarios: "Segunda a sexta, das 8h às 18h. Sábado, das 8h às 12h.",
   unsplashKey: import.meta.env.VITE_UNSPLASH_KEY || "",
 };
@@ -71,9 +53,15 @@ const CONFIG = {
 // uma busca por seção: [termo, orientação]
 const BUSCAS = {
   sobre: ["woodworking workshop workbench lumber", "portrait"],
-  mesas: ["oval wooden dining table curved chairs contemporary interior", "portrait"],
+  mesas: [
+    "oval wooden dining table curved chairs contemporary interior",
+    "portrait",
+  ],
   cadeiras: ["boucle curved armchair organic modern furniture", "portrait"],
-  estantes: ["rounded wooden sideboard arched cabinet contemporary interior", "portrait"],
+  estantes: [
+    "rounded wooden sideboard arched cabinet contemporary interior",
+    "portrait",
+  ],
 };
 
 /* Fotos de reserva (Unsplash, endereços diretos estáveis).
@@ -85,24 +73,60 @@ const img = (id, w = 1600) =>
 /* Cada foto abaixo foi vista e conferida: o assunto bate com a seção.
    (A foto antiga do hero era uma parafusadeira vermelha — removida.) */
 const FALLBACKS = {
-  sobre: { src: img("photo-1597960194599-22929afc25b1", 1200), alt: "Ateliê de marcenaria com bancadas, tábuas e ferramentas" },
-  mesas: { src: img("photo-1617806118233-18e1de247200", 1200), alt: "Mesa oval contemporânea com cadeiras de encosto curvo" },
-  cadeiras: { src: img("photo-1631679706909-1844bbd07221", 1200), alt: "Poltronas claras arredondadas em sala contemporânea" },
-  estantes: { src: img("photo-1532372320572-cda25653a26d", 1200), alt: "Aparador de madeira com cantos arredondados e objetos decorativos" },
+  sobre: {
+    src: img("photo-1597960194599-22929afc25b1", 1200),
+    alt: "Ateliê de marcenaria com bancadas, tábuas e ferramentas",
+  },
+  mesas: {
+    src: img("photo-1617806118233-18e1de247200", 1200),
+    alt: "Mesa oval contemporânea com cadeiras de encosto curvo",
+  },
+  cadeiras: {
+    src: img("photo-1631679706909-1844bbd07221", 1200),
+    alt: "Poltronas claras arredondadas em sala contemporânea",
+  },
+  estantes: {
+    src: img("photo-1532372320572-cda25653a26d", 1200),
+    alt: "Aparador de madeira com cantos arredondados e objetos decorativos",
+  },
 };
 
 /* Hero: 8 painéis verticais, UMA FOTO DIFERENTE em cada um
    (nada de foto única fatiada por máscara). Todas vistas e
    conferidas uma a uma; nenhuma ferramenta elétrica. */
 const PAINEIS_HERO = [
-  { src: img("photo-1659930087003-2d64e33181f7", 800), alt: "Mãos marcando a madeira sobre a bancada, entre cavacos" },
-  { src: img("photo-1618220179428-22790b461013", 800), alt: "Poltrona contemporânea de linhas curvas em ambiente claro" },
-  { src: img("photo-1495195129352-aeb325a55b65", 800), alt: "Detalhe do veio natural da madeira clara" },
-  { src: img("photo-1631679706909-1844bbd07221", 800), alt: "Poltronas arredondadas e mesa de centro orgânica" },
-  { src: img("photo-1617806118233-18e1de247200", 800), alt: "Mesa oval com cadeiras curvas em sala de jantar moderna" },
-  { src: img("photo-1597960194599-22929afc25b1", 800), alt: "Ateliê de marcenaria com bancadas e luz de janela" },
-  { src: img("photo-1532372320572-cda25653a26d", 800), alt: "Aparador curvo de madeira em composição contemporânea" },
-  { src: img("photo-1615529182904-14819c35db37", 800), alt: "Sala contemporânea com mesas redondas e mobiliário de formas suaves" },
+  {
+    src: img("photo-1659930087003-2d64e33181f7", 800),
+    alt: "Mãos marcando a madeira sobre a bancada, entre cavacos",
+  },
+  {
+    src: img("photo-1618220179428-22790b461013", 800),
+    alt: "Poltrona contemporânea de linhas curvas em ambiente claro",
+  },
+  {
+    src: img("photo-1495195129352-aeb325a55b65", 800),
+    alt: "Detalhe do veio natural da madeira clara",
+  },
+  {
+    src: img("photo-1631679706909-1844bbd07221", 800),
+    alt: "Poltronas arredondadas e mesa de centro orgânica",
+  },
+  {
+    src: img("photo-1617806118233-18e1de247200", 800),
+    alt: "Mesa oval com cadeiras curvas em sala de jantar moderna",
+  },
+  {
+    src: img("photo-1597960194599-22929afc25b1", 800),
+    alt: "Ateliê de marcenaria com bancadas e luz de janela",
+  },
+  {
+    src: img("photo-1532372320572-cda25653a26d", 800),
+    alt: "Aparador curvo de madeira em composição contemporânea",
+  },
+  {
+    src: img("photo-1615529182904-14819c35db37", 800),
+    alt: "Sala contemporânea com mesas redondas e mobiliário de formas suaves",
+  },
 ];
 
 function PainelHero({ foto, className = "" }) {
@@ -214,7 +238,11 @@ function Foto({ foto, rotulo = "Entalhe Nobre", className = "" }) {
             {foto.autor}
           </a>{" "}
           /{" "}
-          <a href={"https://unsplash.com/" + UTM} target="_blank" rel="noreferrer">
+          <a
+            href={"https://unsplash.com/" + UTM}
+            target="_blank"
+            rel="noreferrer"
+          >
             Unsplash
           </a>
         </figcaption>
@@ -223,7 +251,11 @@ function Foto({ foto, rotulo = "Entalhe Nobre", className = "" }) {
   );
 }
 
-function Zap({ msg, children, className = "bg-latao text-cerne hover:bg-linho" }) {
+function Zap({
+  msg,
+  children,
+  className = "bg-latao text-cerne hover:bg-linho",
+}) {
   return (
     <a
       href={`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`}
@@ -247,31 +279,127 @@ const links = [
   ["encomenda", "Encomendar"],
 ];
 const pecas = [
-  ["mesas", "Mesas", "Tampos ovais, bordas suaves e bases esculturais. Prazo de 30 a 45 dias.", "a partir de R$ 2.400"],
-  ["cadeiras", "Cadeiras", "Encostos envolventes, curvas orgânicas e conforto contemporâneo. Prazo de 25 a 40 dias.", "a partir de R$ 650"],
-  ["estantes", "Estantes", "Aparadores e estantes com cantos arredondados e nichos em arco. Prazo de 40 a 60 dias.", "a partir de R$ 3.800"],
+  [
+    "mesas",
+    "Mesas",
+    "Tampos ovais, bordas suaves e bases esculturais. Prazo de 30 a 45 dias.",
+    "a partir de R$ 2.400",
+  ],
+  [
+    "cadeiras",
+    "Cadeiras",
+    "Encostos envolventes, curvas orgânicas e conforto contemporâneo. Prazo de 25 a 40 dias.",
+    "a partir de R$ 650",
+  ],
+  [
+    "estantes",
+    "Estantes",
+    "Aparadores e estantes com cantos arredondados e nichos em arco. Prazo de 40 a 60 dias.",
+    "a partir de R$ 3.800",
+  ],
 ];
 /* Galeria: fotos conferidas uma a uma (Unsplash, endereços diretos). */
 const galeria = [
-  { nome: "Mesa oval de jantar", madeira: "Jatobá", prazo: "35 dias", foto: { src: img("photo-1617806118233-18e1de247200", 900), alt: "Mesa oval contemporânea cercada por cadeiras de encosto curvo" } },
-  { nome: "Poltrona curva contemporânea", madeira: "Peroba", prazo: "25 dias", foto: { src: img("photo-1631679706909-1844bbd07221", 900), alt: "Poltronas claras arredondadas em sala moderna" } },
-  { nome: "Aparador de cantos suaves", madeira: "Cumaru", prazo: "40 dias", foto: { src: img("photo-1532372320572-cda25653a26d", 900), alt: "Aparador de madeira com cantos arredondados" } },
-  { nome: "Cadeira concha moderna", madeira: "Nogueira", prazo: "20 dias", foto: { src: img("photo-1519947486511-46149fa0a254", 900), alt: "Cadeira concha clara com base de madeira" } },
-  { nome: "Cadeiras curvas de estar", madeira: "Peroba", prazo: "18 dias", foto: { src: img("photo-1583847268964-b28dc8f51f92", 900), alt: "Cadeiras contemporâneas de encosto arredondado" } },
-  { nome: "Sala de formas orgânicas", madeira: "Nogueira", prazo: "55 dias", foto: { src: img("photo-1615529182904-14819c35db37", 900), alt: "Sala moderna com mesas redondas e mobiliário suave" } },
+  {
+    nome: "Mesa oval de jantar",
+    madeira: "Jatobá",
+    prazo: "35 dias",
+    foto: {
+      src: img("photo-1617806118233-18e1de247200", 900),
+      alt: "Mesa oval contemporânea cercada por cadeiras de encosto curvo",
+    },
+  },
+  {
+    nome: "Poltrona curva contemporânea",
+    madeira: "Peroba",
+    prazo: "25 dias",
+    foto: {
+      src: img("photo-1631679706909-1844bbd07221", 900),
+      alt: "Poltronas claras arredondadas em sala moderna",
+    },
+  },
+  {
+    nome: "Aparador de cantos suaves",
+    madeira: "Cumaru",
+    prazo: "40 dias",
+    foto: {
+      src: img("photo-1532372320572-cda25653a26d", 900),
+      alt: "Aparador de madeira com cantos arredondados",
+    },
+  },
+  {
+    nome: "Cadeira concha moderna",
+    madeira: "Nogueira",
+    prazo: "20 dias",
+    foto: {
+      src: img("photo-1519947486511-46149fa0a254", 900),
+      alt: "Cadeira concha clara com base de madeira",
+    },
+  },
+  {
+    nome: "Cadeiras curvas de estar",
+    madeira: "Peroba",
+    prazo: "18 dias",
+    foto: {
+      src: img("photo-1583847268964-b28dc8f51f92", 900),
+      alt: "Cadeiras contemporâneas de encosto arredondado",
+    },
+  },
+  {
+    nome: "Sala de formas orgânicas",
+    madeira: "Nogueira",
+    prazo: "55 dias",
+    foto: {
+      src: img("photo-1615529182904-14819c35db37", 900),
+      alt: "Sala moderna com mesas redondas e mobiliário suave",
+    },
+  },
 ];
 const depoimentos = [
-  { texto: "A mesa chegou no prazo combinado e o acabamento superou a foto do projeto. O veio da madeira virou o centro da sala.", nome: "Mariana C.", local: "Centro, Parnaíba" },
-  { texto: "A estante aproveitou um canto que parecia perdido. Medida exata, instalação limpa e orientação clara de cuidados.", nome: "Roberto A.", local: "Reis Veloso, Parnaíba" },
-  { texto: "O orçamento foi fechado antes da produção e não mudou no caminho. As fotos do andamento deram segurança do início ao fim.", nome: "Família Sousa", local: "Luís Correia" },
+  {
+    texto:
+      "A mesa chegou no prazo combinado e o acabamento superou a foto do projeto. O veio da madeira virou o centro da sala.",
+    nome: "Mariana C.",
+    local: "Centro, Parnaíba",
+  },
+  {
+    texto:
+      "A estante aproveitou um canto que parecia perdido. Medida exata, instalação limpa e orientação clara de cuidados.",
+    nome: "Roberto A.",
+    local: "Reis Veloso, Parnaíba",
+  },
+  {
+    texto:
+      "O orçamento foi fechado antes da produção e não mudou no caminho. As fotos do andamento deram segurança do início ao fim.",
+    nome: "Família Sousa",
+    local: "Luís Correia",
+  },
 ];
 const faq = [
-  ["As peças são realmente sob medida?", "Sim. Cada peça nasce de medidas, referências e uso definidos em conversa. O desenho é aprovado antes do primeiro corte."],
-  ["Qual é o prazo médio de produção?", "Mesas levam de 30 a 45 dias, cadeiras de 25 a 40 dias e estantes de 40 a 60 dias. O prazo exato entra no orçamento, conforme madeira e complexidade."],
-  ["Como funciona o pagamento?", "O orçamento é fechado antes da produção. O pagamento é dividido entre a entrada, que reserva a madeira e a agenda do ateliê, e a entrega da peça instalada."],
-  ["Há entrega em outras cidades?", "A entrega e a instalação abrangem Parnaíba e região. Outras localidades são avaliadas conforme distância e dimensões da peça, com o custo informado no orçamento."],
-  ["Existe garantia?", "Estrutura e encaixes têm garantia de 5 anos. O acabamento conta com revisão programada e orientação de manutenção para preservar a madeira."],
-  ["Quais são os cuidados recomendados para a madeira?", "Pano seco ou levemente úmido, sem produtos abrasivos. Objetos quentes pedem apoio, e a revisão do acabamento mantém a proteção ao longo dos anos."],
+  [
+    "As peças são realmente sob medida?",
+    "Sim. Cada peça nasce de medidas, referências e uso definidos em conversa. O desenho é aprovado antes do primeiro corte.",
+  ],
+  [
+    "Qual é o prazo médio de produção?",
+    "Mesas levam de 30 a 45 dias, cadeiras de 25 a 40 dias e estantes de 40 a 60 dias. O prazo exato entra no orçamento, conforme madeira e complexidade.",
+  ],
+  [
+    "Como funciona o pagamento?",
+    "O orçamento é fechado antes da produção. O pagamento é dividido entre a entrada, que reserva a madeira e a agenda do ateliê, e a entrega da peça instalada.",
+  ],
+  [
+    "Há entrega em outras cidades?",
+    "A entrega e a instalação abrangem Parnaíba e região. Outras localidades são avaliadas conforme distância e dimensões da peça, com o custo informado no orçamento.",
+  ],
+  [
+    "Existe garantia?",
+    "Estrutura e encaixes têm garantia de 5 anos. O acabamento conta com revisão programada e orientação de manutenção para preservar a madeira.",
+  ],
+  [
+    "Quais são os cuidados recomendados para a madeira?",
+    "Pano seco ou levemente úmido, sem produtos abrasivos. Objetos quentes pedem apoio, e a revisão do acabamento mantém a proteção ao longo dos anos.",
+  ],
 ];
 /* Processo: uma foto por etapa (Unsplash, endereços diretos).
    Fotos fixas de propósito — a chave da API não é necessária
@@ -280,22 +408,34 @@ const processo = [
   {
     nome: "Conversa",
     texto: "Ideia, medidas e referências reunidas antes de qualquer desenho.",
-    foto: { src: img("photo-1581291518857-4e27b48ff24e", 900), alt: "Esboço à mão das primeiras ideias da peça" },
+    foto: {
+      src: img("photo-1581291518857-4e27b48ff24e", 900),
+      alt: "Esboço à mão das primeiras ideias da peça",
+    },
   },
   {
     nome: "Projeto",
     texto: "Desenho técnico, escolha da madeira e orçamento fechado.",
-    foto: { src: img("photo-1503387762-592deb58ef4e", 900), alt: "Desenho técnico sobre a bancada de madeira" },
+    foto: {
+      src: img("photo-1503387762-592deb58ef4e", 900),
+      alt: "Desenho técnico sobre a bancada de madeira",
+    },
   },
   {
     nome: "Produção",
     texto: "Corte, encaixes e acabamento à mão, com registros do andamento.",
-    foto: { src: img("photo-1601058268499-e52658b8bb88", 900), alt: "Marceneiro medindo e cortando a madeira no ateliê" },
+    foto: {
+      src: img("photo-1601058268499-e52658b8bb88", 900),
+      alt: "Marceneiro medindo e cortando a madeira no ateliê",
+    },
   },
   {
     nome: "Entrega",
     texto: "Peça instalada no ambiente e orientação de cuidados.",
-    foto: { src: img("photo-1631679706909-1844bbd07221", 900), alt: "Sala contemporânea pronta, com poltronas arredondadas instaladas" },
+    foto: {
+      src: img("photo-1631679706909-1844bbd07221", 900),
+      alt: "Sala contemporânea pronta, com poltronas arredondadas instaladas",
+    },
   },
 ];
 
@@ -305,7 +445,11 @@ function GrupoOpcoes({ rotulo, valor, mudar, opcoes }) {
       <legend className="text-xs font-semibold uppercase tracking-[0.18em] text-nogueira">
         {rotulo}
       </legend>
-      <div role="radiogroup" aria-label={rotulo} className="mt-3 flex flex-wrap gap-2">
+      <div
+        role="radiogroup"
+        aria-label={rotulo}
+        className="mt-3 flex flex-wrap gap-2"
+      >
         {opcoes.map(([v, nome, cor]) => {
           const ativo = valor === v;
           return (
@@ -337,7 +481,6 @@ function GrupoOpcoes({ rotulo, valor, mudar, opcoes }) {
   );
 }
 
-
 /* ============================================================
    Monte sua peça — configurador 3D de verdade (Vitrine3D).
    Nada de filtro sobre fotografia: o modelo 3D muda de peça,
@@ -346,19 +489,25 @@ function GrupoOpcoes({ rotulo, valor, mudar, opcoes }) {
    ============================================================ */
 function MonteSuaPeca() {
   return (
-    <section id="monte-sua-peca" className="scroll-mt-12 bg-cerne px-5 py-24 text-linho md:px-12">
-      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-latao">Monte sua peça</p>
-      <h2 className="mt-3 font-titulo text-4xl md:text-6xl">Gire, troque, compare</h2>
+    <section
+      id="monte-sua-peca"
+      className="scroll-mt-12 bg-cerne px-5 py-24 text-linho md:px-12"
+    >
+      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-latao">
+        Monte sua peça
+      </p>
+      <h2 className="mt-3 font-titulo text-4xl md:text-6xl">
+        Gire, troque, compare
+      </h2>
       <p className="mt-5 max-w-2xl text-linho/80">
         Configurador 3D interativo: a peça gira com o arrastar do mouse ou do
-        dedo, e madeira, tecido, tamanho, altura, pés, entalhe e ferragens
-        mudam em tempo real, com as medidas da combinação na tela. Ao final, o
-        botão de orçamento envia a configuração escolhida direto para o
-        WhatsApp.
+        dedo, e madeira, tecido, tamanho, altura, pés, entalhe e ferragens mudam
+        em tempo real, com as medidas da combinação na tela. Ao final, o botão
+        de orçamento envia a configuração escolhida direto para o WhatsApp.
       </p>
       <p className="mt-3 max-w-2xl text-sm text-linho/55">
-        Modelo tridimensional ilustrativo para escolha de forma e combinação.
-        O tom final da madeira é confirmado com amostra física durante o
+        Modelo tridimensional ilustrativo para escolha de forma e combinação. O
+        tom final da madeira é confirmado com amostra física durante o
         orçamento.
       </p>
 
@@ -366,10 +515,22 @@ function MonteSuaPeca() {
         <LimiteErro3D>
           <Suspense
             fallback={
-              <div className="flex min-h-[28rem] flex-col items-center justify-center gap-4 px-6 text-center text-cerne" role="status" aria-live="polite">
-                <span aria-hidden className="h-10 w-10 animate-spin rounded-full border-4 border-nogueira/25 border-t-nogueira motion-reduce:animate-none" />
-                <p className="font-titulo text-xl">Carregando o configurador 3D…</p>
-                <p className="max-w-sm text-sm text-cerne/65">O modelo interativo é baixado só nesta seção, para o restante da página continuar leve.</p>
+              <div
+                className="flex min-h-[28rem] flex-col items-center justify-center gap-4 px-6 text-center text-cerne"
+                role="status"
+                aria-live="polite"
+              >
+                <span
+                  aria-hidden
+                  className="h-10 w-10 animate-spin rounded-full border-4 border-nogueira/25 border-t-nogueira motion-reduce:animate-none"
+                />
+                <p className="font-titulo text-xl">
+                  Carregando o configurador 3D…
+                </p>
+                <p className="max-w-sm text-sm text-cerne/65">
+                  O modelo interativo é baixado só nesta seção, para o restante
+                  da página continuar leve.
+                </p>
               </div>
             }
           >
@@ -410,17 +571,23 @@ export default function App() {
               Entalhe<span className="sr-only"> Nobre</span>
             </h1>
             <p className="mt-4 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.18em] text-cerne/70 md:mt-5 md:text-sm">
-              <span aria-hidden="true" className="h-px w-10 shrink-0 bg-latao md:w-16" />
+              <span
+                aria-hidden="true"
+                className="h-px w-10 shrink-0 bg-latao md:w-16"
+              />
               Móveis modernos e arredondados sob medida
             </p>
           </div>
 
           <p className="order-3 max-w-xl text-base leading-relaxed text-cerne/80 md:order-2 md:ml-auto md:text-lg">
-            Madeiras selecionadas ganham nova vida em móveis feitos para habitar a casa com presença, conforto e personalidade duradoura.
+            Madeiras selecionadas ganham nova vida em móveis feitos para habitar
+            a casa com presença, conforto e personalidade duradoura.
           </p>
 
           <p className="order-4 max-w-xl text-base leading-relaxed text-cerne/80 md:order-3 md:text-lg">
-            Trabalhamos a madeira maciça com técnicas tradicionais de marcenaria, criando peças únicas com precisão artesanal, toque natural e acabamento pensado para atravessar gerações.
+            Trabalhamos a madeira maciça com técnicas tradicionais de
+            marcenaria, criando peças únicas com precisão artesanal, toque
+            natural e acabamento pensado para atravessar gerações.
           </p>
 
           <div aria-hidden="true" className="order-2 text-right md:order-4">
@@ -434,9 +601,7 @@ export default function App() {
           </div>
         </div>
         <div>
-          <div
-            className="flex h-[38vh] min-h-64 gap-2"
-          >
+          <div className="flex h-[38vh] min-h-64 gap-2">
             {PAINEIS_HERO.map((foto, i) => (
               <PainelHero
                 key={foto.src}
@@ -461,14 +626,24 @@ export default function App() {
           <p className="max-w-md font-titulo text-2xl">
             Curvas orgânicas, madeira maciça e acabamento artesanal.
           </p>
-          <Zap msg="Olá! Quero um orçamento." className="bg-cerne text-linho hover:bg-nogueira">
+          <Zap
+            msg="Olá! Quero um orçamento."
+            className="bg-cerne text-linho hover:bg-nogueira"
+          >
             Chamar no WhatsApp
           </Zap>
         </div>
       </header>
 
-      <section id="sobre" className="grid scroll-mt-12 bg-musgo text-linho md:grid-cols-2">
-        <Foto foto={fotos.sobre} rotulo="Trabalho em madeira" className="min-h-80 md:min-h-[28rem]" />
+      <section
+        id="sobre"
+        className="grid scroll-mt-12 bg-musgo text-linho md:grid-cols-2"
+      >
+        <Foto
+          foto={fotos.sobre}
+          rotulo="Trabalho em madeira"
+          className="min-h-80 md:min-h-[28rem]"
+        />
         <div className="self-center px-6 py-20 md:px-16">
           <h2 className="font-titulo text-4xl leading-tight md:text-6xl">
             A curva decide o desenho.
@@ -493,7 +668,11 @@ export default function App() {
                   aberta ? "grow-[3] md:grow-[4]" : "grow"
                 }`}
               >
-                <Foto foto={fotos[id]} rotulo={nome} className="absolute inset-0" />
+                <Foto
+                  foto={fotos[id]}
+                  rotulo={nome}
+                  className="absolute inset-0"
+                />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-cerne/90 via-cerne/50 to-transparent p-5 pt-16 text-linho">
                   <h3 className="font-titulo text-2xl md:text-3xl">
                     <button
@@ -507,8 +686,12 @@ export default function App() {
                   </h3>
                   {aberta && (
                     <>
-                      <p className="mt-2 max-w-sm text-sm text-linho/90">{desc}</p>
-                      <p className="mt-3 font-titulo text-xl text-latao">{preco}</p>
+                      <p className="mt-2 max-w-sm text-sm text-linho/90">
+                        {desc}
+                      </p>
+                      <p className="mt-3 font-titulo text-xl text-latao">
+                        {preco}
+                      </p>
                     </>
                   )}
                 </div>
@@ -518,28 +701,48 @@ export default function App() {
         </div>
       </section>
 
-
       <MonteSuaPeca />
 
-      <section id="galeria" className="scroll-mt-12 bg-musgo px-5 py-24 text-linho md:px-12">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-latao">Galeria</p>
-        <h2 className="mt-3 font-titulo text-4xl md:text-6xl">Peças entregues</h2>
+      <section
+        id="galeria"
+        className="scroll-mt-12 bg-musgo px-5 py-24 text-linho md:px-12"
+      >
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-latao">
+          Galeria
+        </p>
+        <h2 className="mt-3 font-titulo text-4xl md:text-6xl">
+          Peças entregues
+        </h2>
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {galeria.map((item) => (
             <article key={item.nome}>
-              <Foto foto={item.foto} rotulo={item.nome} className="aspect-[4/3] w-full rounded-[1.75rem]" />
+              <Foto
+                foto={item.foto}
+                rotulo={item.nome}
+                className="aspect-[4/3] w-full rounded-[1.75rem]"
+              />
               <h3 className="mt-5 font-titulo text-2xl">{item.nome}</h3>
-              <p className="mt-1 text-sm text-linho/75">{item.madeira} · prazo de {item.prazo}</p>
+              <p className="mt-1 text-sm text-linho/75">
+                {item.madeira} · prazo de {item.prazo}
+              </p>
             </article>
           ))}
         </div>
-        <p className="mt-10 text-[11px] text-linho/60">Fotografias de referência: Unsplash.</p>
+        <p className="mt-10 text-[11px] text-linho/60">
+          Fotografias de referência: Unsplash.
+        </p>
       </section>
 
-      <section aria-label="Garantia e manutenção" className="grid gap-px bg-cerne/10 sm:grid-cols-3">
+      <section
+        aria-label="Garantia e manutenção"
+        className="grid gap-px bg-cerne/10 sm:grid-cols-3"
+      >
         {[
           ["5 anos de garantia", "Estrutura e encaixes garantidos."],
-          ["Revisão do acabamento", "Manutenção programada da proteção da madeira."],
+          [
+            "Revisão do acabamento",
+            "Manutenção programada da proteção da madeira.",
+          ],
           ["Orçamento fechado", "Valor definido antes do primeiro corte."],
         ].map(([titulo, texto]) => (
           <div key={titulo} className="bg-linho px-6 py-10 text-center">
@@ -553,7 +756,9 @@ export default function App() {
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-nogueira">
           Processo
         </p>
-        <h2 className="mt-3 font-titulo text-4xl md:text-6xl">Do desenho à entrega</h2>
+        <h2 className="mt-3 font-titulo text-4xl md:text-6xl">
+          Do desenho à entrega
+        </h2>
         {/* régua de marceneiro */}
         <div
           aria-hidden
@@ -562,7 +767,11 @@ export default function App() {
         <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {processo.map((etapa, i) => (
             <li key={etapa.nome} className="flex flex-col">
-              <Foto foto={etapa.foto} rotulo={etapa.nome} className="aspect-[4/3] w-full rounded-[1.75rem]" />
+              <Foto
+                foto={etapa.foto}
+                rotulo={etapa.nome}
+                className="aspect-[4/3] w-full rounded-[1.75rem]"
+              />
               <p className="mt-5 font-titulo text-sm tracking-[0.2em] text-latao">
                 {String(i + 1).padStart(2, "0")}
               </p>
@@ -585,47 +794,91 @@ export default function App() {
         </p>
       </section>
 
-
       <section id="depoimentos" className="scroll-mt-12 px-5 py-24 md:px-12">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-nogueira">Depoimentos</p>
-        <h2 className="mt-3 font-titulo text-4xl md:text-6xl">Quem já recebeu uma peça</h2>
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-nogueira">
+          Depoimentos
+        </p>
+        <h2 className="mt-3 font-titulo text-4xl md:text-6xl">
+          Quem já recebeu uma peça
+        </h2>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {depoimentos.map((d) => (
-            <figure key={d.nome} className="rounded-[1.75rem] border-t-4 border-latao bg-white/40 p-7">
-              <blockquote className="font-titulo text-xl leading-relaxed">“{d.texto}”</blockquote>
-              <figcaption className="mt-6 text-sm font-semibold">{d.nome}<span className="block font-normal text-cerne/65">{d.local}</span></figcaption>
+            <figure
+              key={d.nome}
+              className="rounded-[1.75rem] border-t-4 border-latao bg-white/40 p-7"
+            >
+              <blockquote className="font-titulo text-xl leading-relaxed">
+                “{d.texto}”
+              </blockquote>
+              <figcaption className="mt-6 text-sm font-semibold">
+                {d.nome}
+                <span className="block font-normal text-cerne/65">
+                  {d.local}
+                </span>
+              </figcaption>
             </figure>
           ))}
         </div>
       </section>
 
-      <section id="faq" className="scroll-mt-12 bg-cerne px-5 py-24 text-linho md:px-12">
+      <section
+        id="faq"
+        className="scroll-mt-12 bg-cerne px-5 py-24 text-linho md:px-12"
+      >
         <div className="mx-auto max-w-4xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-latao">Dúvidas frequentes</p>
-          <h2 className="mt-3 font-titulo text-4xl md:text-6xl">Antes da encomenda</h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-latao">
+            Dúvidas frequentes
+          </p>
+          <h2 className="mt-3 font-titulo text-4xl md:text-6xl">
+            Antes da encomenda
+          </h2>
           <div className="mt-12 divide-y divide-linho/15 border-y border-linho/15">
             {faq.map(([pergunta, resposta], i) => {
               const aberta = faqAberta === i;
               return (
                 <div key={pergunta}>
                   <h3>
-                    <button type="button" aria-expanded={aberta} aria-controls={`faq-${i}`} onClick={() => setFaqAberta(aberta ? -1 : i)} className="flex min-h-14 w-full items-center justify-between gap-6 py-5 text-left font-titulo text-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-latao md:text-2xl">
-                      {pergunta}<span aria-hidden className="text-latao">{aberta ? "−" : "+"}</span>
+                    <button
+                      type="button"
+                      aria-expanded={aberta}
+                      aria-controls={`faq-${i}`}
+                      onClick={() => setFaqAberta(aberta ? -1 : i)}
+                      className="flex min-h-14 w-full items-center justify-between gap-6 py-5 text-left font-titulo text-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-latao md:text-2xl"
+                    >
+                      {pergunta}
+                      <span aria-hidden className="text-latao">
+                        {aberta ? "−" : "+"}
+                      </span>
                     </button>
                   </h3>
-                  {aberta && <p id={`faq-${i}`} className="max-w-2xl pb-6 text-linho/80">{resposta}</p>}
+                  {aberta && (
+                    <p id={`faq-${i}`} className="max-w-2xl pb-6 text-linho/80">
+                      {resposta}
+                    </p>
+                  )}
                 </div>
               );
             })}
           </div>
           <div className="mt-12 grid gap-8 text-sm text-linho/80 md:grid-cols-2">
-            <div><p className="font-titulo text-2xl text-linho">Área de atendimento</p><p className="mt-3">{CONFIG.atendimento}</p></div>
-            <div><p className="font-titulo text-2xl text-linho">Horários</p><p className="mt-3">{CONFIG.horarios}</p></div>
+            <div>
+              <p className="font-titulo text-2xl text-linho">
+                Área de atendimento
+              </p>
+              <p className="mt-3">{CONFIG.atendimento}</p>
+            </div>
+            <div>
+              <p className="font-titulo text-2xl text-linho">Horários</p>
+              <p className="mt-3">{CONFIG.horarios}</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="encomenda" className="scroll-mt-12 bg-cerne px-5 py-20 text-linho md:px-12 md:py-24">
+      <section
+        id="encomenda"
+        className="scroll-mt-12 bg-cerne px-5 py-20 text-linho md:px-12 md:py-24"
+      >
         <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-latao">
@@ -643,15 +896,22 @@ export default function App() {
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-latao">
                 Combinação escolhida
               </p>
-              <p className="mt-3 font-titulo text-2xl leading-snug" aria-live="polite">
+              <p
+                className="mt-3 font-titulo text-2xl leading-snug"
+                aria-live="polite"
+              >
                 {peca.charAt(0).toUpperCase() + peca.slice(1)} em {madeira},
-                para {ambiente === "escritório" ? "o escritório" : "a " + ambiente}.
+                para{" "}
+                {ambiente === "escritório" ? "o escritório" : "a " + ambiente}.
               </p>
               <p className="mt-3 text-sm text-linho/70">
                 O pedido abre no WhatsApp já preenchido, pronto para enviar.
               </p>
               <div className="mt-6">
-                <Zap msg={pedido} className="w-full bg-latao text-cerne hover:bg-linho sm:w-auto">
+                <Zap
+                  msg={pedido}
+                  className="w-full bg-latao text-cerne hover:bg-linho sm:w-auto"
+                >
                   Enviar pedido no WhatsApp
                 </Zap>
               </div>
@@ -706,26 +966,76 @@ export default function App() {
         <div className="grid gap-12 md:grid-cols-4">
           <div className="md:col-span-2">
             <p className="font-titulo text-4xl">Entalhe Nobre</p>
-            <p className="mt-4 max-w-sm text-linho/75">Móveis modernos e arredondados sob medida, produzidos artesanalmente em {CONFIG.cidade}.</p>
+            <p className="mt-4 max-w-sm text-linho/75">
+              Móveis modernos e arredondados sob medida, produzidos
+              artesanalmente em {CONFIG.cidade}.
+            </p>
           </div>
           <nav aria-label="Navegação do rodapé">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-latao">Navegação</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-latao">
+              Navegação
+            </p>
             <ul className="mt-4 space-y-2 text-sm">
-              {links.map(([id, nome]) => <li key={id}><a href={`#${id}`} className="text-linho/80 hover:text-latao focus:outline-none focus-visible:ring-2 focus-visible:ring-latao">{nome}</a></li>)}
+              {links.map(([id, nome]) => (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    className="text-linho/80 hover:text-latao focus:outline-none focus-visible:ring-2 focus-visible:ring-latao"
+                  >
+                    {nome}
+                  </a>
+                </li>
+              ))}
             </ul>
           </nav>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-latao">Contato e horários</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-latao">
+              Contato e horários
+            </p>
             <ul className="mt-4 space-y-2 text-sm text-linho/80">
-              <li>{CONFIG.cidade}{CONFIG.bairro ? ` · ${CONFIG.bairro}` : ""}</li>
+              <li>
+                {CONFIG.cidade}
+                {CONFIG.bairro ? ` · ${CONFIG.bairro}` : ""}
+              </li>
               <li>{CONFIG.horarios}</li>
-              {CONFIG.email && <li><a href={`mailto:${CONFIG.email}`} className="hover:text-latao">{CONFIG.email}</a></li>}
-              {CONFIG.instagram && <li><a href={`https://instagram.com/${CONFIG.instagram.replace("@", "")}`} target="_blank" rel="noreferrer" className="hover:text-latao">Instagram {CONFIG.instagram}</a></li>}
-              <li><a href={`https://wa.me/${CONFIG.whatsapp}`} target="_blank" rel="noreferrer" className="font-semibold text-latao hover:text-linho">WhatsApp do ateliê</a></li>
+              {CONFIG.email && (
+                <li>
+                  <a
+                    href={`mailto:${CONFIG.email}`}
+                    className="hover:text-latao"
+                  >
+                    {CONFIG.email}
+                  </a>
+                </li>
+              )}
+              {CONFIG.instagram && (
+                <li>
+                  <a
+                    href={`https://instagram.com/${CONFIG.instagram.replace("@", "")}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-latao"
+                  >
+                    Instagram {CONFIG.instagram}
+                  </a>
+                </li>
+              )}
+              <li>
+                <a
+                  href={`https://wa.me/${CONFIG.whatsapp}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-latao hover:text-linho"
+                >
+                  WhatsApp do ateliê
+                </a>
+              </li>
             </ul>
           </div>
         </div>
-        <p className="mt-14 border-t border-linho/15 pt-6 text-xs text-linho/55">© 2026 Entalhe Nobre. Móveis sob medida em {CONFIG.cidade}.</p>
+        <p className="mt-14 border-t border-linho/15 pt-6 text-xs text-linho/55">
+          © 2026 Entalhe Nobre. Móveis sob medida em {CONFIG.cidade}.
+        </p>
       </footer>
     </div>
   );
