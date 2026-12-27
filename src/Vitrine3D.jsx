@@ -580,7 +580,9 @@ function Opcoes({ titulo, lista, valor, mudar, cores }) {
   );
 }
 
-export default function Vitrine3D() {
+// incorporado: quando embutido na seção "Monte sua peça" do App.jsx,
+// o cabeçalho e o respiro externo vêm de lá — aqui fica só o configurador.
+export default function Vitrine3D({ incorporado = false } = {}) {
   const [c, setC] = useState({ peça: "mesa de centro vazada", madeira: "nogueira", tamanho: "médio", pés: "clássicos", entalhe: "liso", brilho: "fosco", fundo: "claro", altura: "padrão", ferragem: "latão", tecido: "linho" });
   const [zoom, setZoom] = useState(1);
   const [auto, setAuto] = useState(false);
@@ -598,9 +600,9 @@ export default function Vitrine3D() {
   const msg = `Olá! Quero um orçamento: ${c.peça}, madeira ${c.madeira}${estofada ? `, tecido ${c.tecido}` : ""}, tamanho ${c.tamanho}, pés/laterais ${c.pés}, entalhe ${c.entalhe}, acabamento ${c.brilho}, altura ${c.altura}, ferragem ${c.ferragem}.`;
 
   return (
-    <section id="vitrine" style={{ scrollMarginTop: "3rem" }} className="bg-linho px-5 py-24 text-cerne md:px-12">
-      <h2 className="font-titulo text-4xl md:text-6xl">Monte sua peça</h2>
-      <div className="mt-10 grid gap-10 lg:grid-cols-[3fr_2fr]">
+    <section id="vitrine" style={{ scrollMarginTop: "3rem" }} className={incorporado ? "bg-linho px-5 py-10 text-cerne md:px-10" : "bg-linho px-5 py-24 text-cerne md:px-12"}>
+      {!incorporado && <h2 className="font-titulo text-4xl md:text-6xl">Monte sua peça</h2>}
+      <div className={`${incorporado ? "" : "mt-10 "}grid gap-10 lg:grid-cols-[3fr_2fr]`}>
         <div className="self-start lg:sticky lg:top-16">
           <div onPointerDown={() => setAuto(false)} className="relative h-[32rem] cursor-grab overflow-hidden rounded-3xl active:cursor-grabbing" style={{ background: FUNDOS[c.fundo] }}>
             <Cena blocos={blocos} config={c} auto={auto} zoom={zoom} />
