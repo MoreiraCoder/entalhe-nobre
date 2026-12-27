@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Work+Sans:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-cerne: #3B2417;
+  --color-nogueira: #6E4428;
+  --color-latao: #B08A4A;
+  --color-linho: #EDE9E1;
+  --color-musgo: #38463A;
+  --font-titulo: 'Fraunces', serif;
+  --font-corpo: 'Work Sans', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
